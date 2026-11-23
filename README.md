@@ -17,6 +17,7 @@ design-system/
 ├── guidelines/
 │   ├── core.yaml           # Philosophie, arbre de décision component/variant/slot/pattern
 │   ├── foundations.yaml    # Architecture des tokens (Primitive/Semantic/Responsive), scopes Figma
+│   ├── micro-interactions.md # Catalogue des micro-interactions réutilisables (FR) ; résumé EN dans foundations.yaml → microinteractions
 │   ├── agent.yaml          # Comment un agent IA doit lire/appliquer ce repo, contraintes Figma connues
 │   ├── decisions.yaml      # Guide de sélection de composant (quel composant pour quel besoin)
 │   └── accessibility.yaml  # Règles a11y (contraste, clavier, focus, formulaires)
@@ -127,6 +128,7 @@ Liste de référence et mots-clés d'intention : `guidelines/decisions.yaml` →
 | BulkActions (brique `Bulk-action-bar`) | ✅ | `patterns/bulk-actions/bulk-actions-pattern-spec.md` |
 | Search (brique `Search-results`) | ✅ | `patterns/search/search-pattern-spec.md` |
 | Collection card (briques `Card-collection`, `Block-header`, `Card-item`) | ✅ | `patterns/collection-card/collection-card-pattern-spec.md` |
+| Lane (parcours à deux rails animé) | ✅ | `patterns/lane/lane-pattern-spec.md` |
 | DataTable · Node-graph · Form · FileUpload · Confirmation · States | spec seule | `patterns/<nom>/<nom>-pattern-spec.md` |
 
 Voir `guidelines/decisions.yaml` pour le guide de sélection de composant. Historique des évolutions : `CHANGELOG.md`.

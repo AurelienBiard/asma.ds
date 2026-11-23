@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-23 — Catalogue des micro-interactions
+
+- **Nouveau** `guidelines/micro-interactions.md` (français) : 5 micro-interactions réutilisables du portfolio et du CLM, chacune avec déclencheur, comportement, style (tokens), mouvement réduit, accessibilité, « à ne pas faire » et code de référence : suivi du scroll des timelines (renvoi vers la spec Timeline), lien graphe ↔ cartes (Spider / Radar, halo à impulsion unique), couches (Layers), empilement au scroll (Panel-stack, section « irritants »), parcours tracé (renvoi vers le pattern Lane). Liste des effets recensés mais non documentés.
+- `foundations.yaml` → `microinteractions` (résumé anglais, règles communes, valeurs). **Aucun nouveau token** ; valeurs littérales assumées signalées (échelle 0,06 / opacité 0,6 du Panel-stack, ombres des couches).
+- Points ouverts : équivalents clavier / toucher du lien graphe ↔ cartes (non implémentés partout) ; dispositif `Panel-stack` sans alternative de focus vérifiée.
+- Figma : page `↳ Micro-interactions` dans FOUNDATION.
+
+## 2026-11-19 (3) — Nouveau pattern Lane
+
+- **Lane** : parcours de la section « Ma méthode » du portfolio documenté comme pattern (`patterns/lane/lane-pattern-spec.md`) et construit dans Figma (page `↳ Lane` dans `💻 PATTERNS` : desktop final, instant du parcours avec la comète, mobile, pastilles = instances de `Tag` Medium, guidelines) : deux rails (Besoin / Solution), route pointillée + route allumée, comète, étapes qui apparaissent quand la comète passe, déclenchement à 50 % de visibilité (`IntersectionObserver`), durée `900 ms + 320 ms × étapes` en ease-in-out, réarmement à la sortie de vue, mouvement réduit = tracé complet. Géométrie desktop / mobile, style des pastilles (3 types), de la comète et du cadre `Canvas-dotted`, accessibilité (illustration + tableau des étapes), tokens et valeurs littérales assumées.
+- Entrée `Lane` dans `decisions.yaml` → `pattern_selection` (intents EN/FR). Point ouvert : rapprocher les pastilles `journey-step` du composant `Tag`.
 ## 2026-11-19 (2) — Curation composants → patterns + découvrabilité des patterns
 
 - **Reclassement** : `Kanban-card` → pattern **Kanban**, `Bulk-action-bar` → pattern **BulkActions**, `Search-results` → pattern **Search**, `Card-collection` (+ `Block-header`, `Card-item`) → pattern **Collection card**. Les briques restent des composants Figma ; leur spec est une section « Brick » du pattern (`patterns/<nom>/<nom>-pattern-spec.md`, en anglais) et les dossiers `components/{kanban-card,bulk-action-bar,search-results,card-collection}/` sont supprimés. Pages Figma déplacées dans `💻 PATTERNS` (`↳ Kanban`, `↳ Bulk-actions`, `↳ Search`, `↳ Collection card`), eyebrow « Patterns ».

@@ -119,6 +119,13 @@ pattern_selection:
     spec: patterns/states/states-pattern-spec.md
     status: spec
     not_for: "Transient feedback -> Toast. Progress of a known operation -> Progress."
+  Lane:
+    need: "Present a short process (3-7 steps) split across two rails, linked by a route that draws itself when the section enters the viewport (comet + steps appearing in place)."
+    intent: [lane, journey, process, method, two-rail process, animated path, route animation, scroll reveal, comet, need and solution, parcours, méthode, processus, étapes sur deux rails, animation d entrée, tracé animé]
+    components: [Canvas-dotted, Table]
+    spec: patterns/lane/lane-pattern-spec.md
+    status: built
+    not_for: "Interactive progress through a flow -> Step-indicator. Dated history -> Timeline. User-editable graph -> NodeGraph."
   QueryBuilder:
     need: "Build a query with many nested criteria."
     intent: [query builder, advanced filter, rule builder, nested filters, constructeur de requête, filtre avancé, règles imbriquées]

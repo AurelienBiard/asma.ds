@@ -231,6 +231,34 @@ motion:
     - "The blur softens corners: accepted deviation from Radius/control on the indicator only."
   css_note: "SVG filter attributes cannot read CSS variables: the filter values are written literally and must match Motion/Tension/*. Durations and easings are consumed as CSS variables (--motion-duration-scale-*, --motion-easing-scale-*)."
 
+microinteractions:
+  status: "2026-11-23 — catalogue of reusable micro-interactions taken from the portfolio and the CLM page. Full French reference: guidelines/micro-interactions.md. No new token."
+  common_rules:
+    - "Motion carries a state change, never decoration; the final state stays readable without animation."
+    - "Durations and easings are Motion tokens only (Duration/sm 240, Duration/md 440; Easing/spring, standard). Documented literals are the exception."
+    - "prefers-reduced-motion: global rule sets transition/animation duration to ~0; JS-driven effects test matchMedia themselves."
+    - "Every hover effect has a keyboard and screen-reader equivalent; no ambient loop without a pause button."
+  catalogue:
+    scroll_spy_timeline:
+      spec: "components/timeline/timeline-component-spec.md (Suivi du scroll)"
+      trigger: "scroll; click/Enter on an item"
+      summary: "Reference line at 36% of viewport height (data-spy-line); active = last item whose marker center is on/above the line; passed markers ringed Action/primary; connector fills continuously (--fill, scaleY); click scrolls the marker onto the line; aria-current=step; data-scroll-spy=off disables."
+    graph_card_link:
+      trigger: "pointerenter/leave on a step card or on its point of the radar (shared data-step / data-pillar)"
+      summary: "One active step at a time. Card border Action/primary 2px (1px border + 1px inset shadow, no layout shift), other cards Border/subtle. Point: Action/primary fill+stroke, scale(1.5), Duration/sm + Easing/spring. Halo: Action/primary circle opacity .4→0, scale 1→3.2, ONE pulse, duration Duration/md × 2, Easing/standard. Active axis label Text/brand + bold."
+      open_point: "Keyboard focus and touch equivalents are not implemented on every project yet."
+    layers:
+      trigger: "pointerenter/leave + focusin/focusout on a layer or its legend item (shared data-layer)"
+      summary: "Active layer lifts 10px (Duration/md + Easing/spring), fill = Action/primary 10% over Background/elevated, stroke Action/primary; leader line and anchor Action/primary, anchor scale(1.5); other layers and legend items drop to 45% opacity; legend name Text/brand. Max 5 layers; legend carries all the information."
+    panel_stack:
+      trigger: "scroll"
+      summary: "Panels are position:sticky (top Spacing/section/md). Progress p = 1 − (next.top − current.top) / current.height, clamped 0–1; the covered panel gets scale(1 − 0.06p) and opacity(1 − 0.6p), transform-origin 50% 0; last panel never recedes. No CSS transition (scroll-driven), rAF + passive scroll listener. Active only at min-width 1024px AND min-height 720px; below, plain vertical list. Literals 0.06 / 0.6 are accepted deviations."
+      reduced_motion: "JS clears transform/opacity; sticky stays."
+    lane:
+      spec: "patterns/lane/lane-pattern-spec.md"
+      trigger: "entering the viewport (IntersectionObserver 0.5)"
+  not_yet_documented: ["Stack-slider", "Dial (orbiting words)", "Header hide-on-scroll", "Footer parallax", "Copy-email button"]
+
 component_consumption:
   order: [Semantic Color, Responsive Typography, Responsive Spacing, Responsive Radius, Primitive Border, Primitive Opacity]
   rule: "Use the highest semantic level expressing intent; Border, Opacity and Motion remain Primitive-only."
