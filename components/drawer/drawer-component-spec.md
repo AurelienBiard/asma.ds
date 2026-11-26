@@ -28,6 +28,10 @@ Fond `Background/elevated` · Radius : aucun (coins carrés, voir ci-dessous) ·
 
 Drawer : panneau secondaire dismissible ancré à un bord (filtres, détail d'un item, formulaire large) ou bottom-sheet explicite. Dialog : interruption centrée qui demande attention immédiate (confirmation, formulaire court, alerte).
 
+## Fermeture d'un Drawer à champs (ADR-061 d'ASMA OS, 2026-11-26)
+
+Même règle que le `Dialog` : un `Drawer` de formulaire est **gardé**. Après une saisie ou un choix (valeurs préremplies exclues), ✕, Échap, clic sur le voile et Annuler demandent « Abandonner la saisie ? » ; sans saisie, la fermeture est immédiate. Un enregistrement réussi ferme sans confirmation. Voir `components/dialog/` et le pattern `Confirmation` (section « Abandon de saisie »).
+
 ## Guidelines Figma
 
 Page dédiée `↳ Drawer`.

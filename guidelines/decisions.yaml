@@ -107,11 +107,12 @@ pattern_selection:
     not_for: "Choosing among existing files -> Select or Command."
   Confirmation:
     need: "Ask the user to confirm a destructive or irreversible action before it runs."
-    intent: [confirmation, confirm delete, are you sure, destructive dialog, delete confirmation, irreversible action, undo, confirmation, confirmer la suppression, êtes-vous sûr, action destructive, irréversible]
+    intent: [confirmation, confirm delete, are you sure, destructive dialog, delete confirmation, irreversible action, undo, confirmation, confirmer la suppression, êtes-vous sûr, action destructive, irréversible, discard changes, unsaved changes, abandon de saisie, abandonner la saisie, modifications non enregistrées]
     components: [Dialog, Button, Toast]
     spec: patterns/confirmation/confirmation-pattern-spec.md
     status: spec
     not_for: "Reversible action -> run it and offer Undo in a Toast. Non-destructive information -> Banner or Toast."
+    notes: "Includes the discard guard (ADR-061 of ASMA OS): every Dialog/Drawer with fields asks 'Abandonner la saisie ?' on close once something was typed or chosen (prefilled values excluded); immediate close otherwise; successful submit closes freely; confirmation dialogs are never guarded."
   States:
     need: "Show what a view looks like when empty, loading or in error."
     intent: [empty state, loading state, error state, skeleton, no data, no results, zero state, placeholder, état vide, état de chargement, état d erreur, aucune donnée, aucun résultat]

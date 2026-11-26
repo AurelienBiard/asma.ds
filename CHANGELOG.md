@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-26 — Abandon de saisie (ADR-061 d'ASMA OS)
+
+- **Règle de fermeture avec saisie** : tout `Dialog` et `Drawer` à champs est « gardé ». Après une saisie ou un choix (valeurs préremplies exclues), ✕, Échap, clic sur le voile et Annuler demandent « Abandonner la saisie ? » (*Continuer la saisie* Ghost au focus / *Abandonner* Danger) ; sans saisie, fermeture immédiate ; un envoi réussi ferme sans confirmation ; les dialogues de confirmation ne sont jamais gardés ; un dialogue empilé ne garde que lui-même.
+- Specs mises à jour : pattern `Confirmation` (nouvelle section « Abandon de saisie »), pattern `Form` (étape 4), composants `Dialog` et `Drawer` (section « Fermeture avec saisie »). `decisions.yaml` : intentions et note ajoutées à l'entrée `Confirmation`. Aucun nouveau composant ni token.
+- Figma : section « Fermeture avec saisie » ajoutée aux guidelines des pages `↳ Dialog` et `↳ Drawer`.
+
 ## 2026-11-23 — Catalogue des micro-interactions
 
 - **Nouveau** `guidelines/micro-interactions.md` (français) : 5 micro-interactions réutilisables du portfolio et du CLM, chacune avec déclencheur, comportement, style (tokens), mouvement réduit, accessibilité, « à ne pas faire » et code de référence : suivi du scroll des timelines (renvoi vers la spec Timeline), lien graphe ↔ cartes (Spider / Radar, halo à impulsion unique), couches (Layers), empilement au scroll (Panel-stack, section « irritants »), parcours tracé (renvoi vers le pattern Lane). Liste des effets recensés mais non documentés.

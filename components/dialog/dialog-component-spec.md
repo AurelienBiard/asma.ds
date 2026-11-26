@@ -57,6 +57,10 @@ Empiler header + body + footer dans un conteneur (radius `Radius/card`, aucune o
 
 Un `Dialog` contient souvent des champs de saisie (`TextInput`, `Textarea`, `Select`, …) dont la bordure `Focus` est dessinée à l'extérieur (`strokeAlign: OUTSIDE`, voir `components/text-input/`). Règle : `Dialog-header`, `Dialog-body` et `Dialog-footer` ont `clipsContent: false`, et le conteneur de la composition aussi — un parent qui clippe coupe la ligne de détourage des champs en bordure du corps. Pour garder les coins arrondis (`Radius/card`) sans rogner : arrondir les coins hauts du `Dialog-header` et bas du `Dialog-footer` au lieu de clipper le conteneur. En code : pas de `overflow: hidden` sur le conteneur du dialogue ; le corps défile dans sa propre zone (`overflow: auto`) avec un padding qui laisse la place du trait (`Border/medium`). **Dans un `Drawer`, cet arrondi ne s'applique pas** (coins à 0 sur les instances, voir `components/drawer/`). **Validé et appliqué dans Figma (2026-11-02)** : `Dialog-header` (coins hauts) et `Dialog-footer` (coins bas) en `Radius/card` (variable liée), `clipsContent: false` conservé partout.
 
+## Fermeture d'un Dialog à champs (ADR-061 d'ASMA OS, 2026-11-26)
+
+Un `Dialog` qui contient des champs est **gardé** : après une saisie ou un choix (valeurs préremplies exclues), le ✕ du `Dialog-header`, Échap, le clic sur le voile et le bouton Annuler du `Dialog-footer` demandent d'abord « Abandonner la saisie ? » (*Continuer la saisie* par défaut au focus, *Abandonner* en `Button` Danger). Sans saisie, la fermeture est immédiate ; un envoi réussi ferme sans confirmation. Un `Dialog` de confirmation n'a pas de champ et n'est jamais gardé. Un dialogue ouvert par-dessus un autre ne garde que lui-même. Comportement et libellés : pattern `Confirmation` (section « Abandon de saisie »). En code : une propriété optionnelle pour forcer l'état « modifié » est utile quand la saisie ne passe pas par un champ natif.
+
 ## Guidelines Figma
 
 Page dédiée `↳ Dialog`.

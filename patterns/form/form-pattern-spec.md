@@ -33,7 +33,7 @@ Pile verticale de `Field` (espacement entre champs : proposé `Spacing/component
 1. L'utilisateur remplit les champs ; la validation s'exécute à la sortie d'un champ et à la soumission pour l'ensemble (proposé).
 2. Soumission avec erreurs : les champs affichent leur état d'erreur, le focus va au premier champ invalide, et un `Banner` de formulaire résume s'il y en a plusieurs.
 3. Succès : fermer le conteneur ou naviguer, et confirmer par un `Toast`.
-4. Fermer avec des modifications non enregistrées demande confirmation (pattern `Confirmation`).
+4. Fermer avec une saisie non enregistrée demande confirmation (pattern `Confirmation`, section « Abandon de saisie », ADR-061 d'ASMA OS) : dès qu'un champ a été saisi ou un choix fait (valeurs préremplies exclues), ✕, Échap, clic sur le voile et Annuler demandent « Abandonner la saisie ? » ; sans saisie la fermeture est immédiate ; un envoi réussi ferme sans confirmation.
 
 ## States
 
