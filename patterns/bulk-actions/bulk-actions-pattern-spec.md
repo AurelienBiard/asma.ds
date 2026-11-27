@@ -8,7 +8,7 @@ Agir sur plusieurs éléments d'une même collection en une fois (supprimer, res
 
 ## Use when
 
-- La collection permet la sélection (`Table` avec `Selectable=True`, ou liste avec un mode sélection).
+- La collection permet la sélection : `Table` avec `Selectable=True`, liste dont les lignes portent une case, ou liste sans case avec un mode sélection (voir « Case de sélection et mode sélection »).
 - La même action s'applique à de nombreux éléments : supprimer, restaurer, archiver, ajouter un tag, changer un statut, reporter une échéance.
 
 ## Do not use when
@@ -36,6 +36,16 @@ La barre est flottante, centrée en bas de la zone de contenu, et apparaît dès
 4. Action destructive : un seul `Dialog` donnant le nombre et les conséquences (« Supprimer 5 entreprises ? »), puis un seul `Toast` pour tout le lot avec *Annuler* / *Restaurer*.
 5. La barre disparaît quand la sélection retombe à 0 et après l'exécution d'une action (sélection vidée). Le `Toast` de résultat prend sa place ; un toast visible pendant une sélection s'empile au-dessus de la barre.
 
+## Case de sélection et mode sélection (ASMA OS, ADR-063, 065, 066 — 2026-11-27)
+
+1. **Dans une liste sélectionnable, la case sert uniquement à sélectionner.** Elle ne change jamais l'état de l'élément (terminer, archiver…) : un clic isolé trop facile à faire par erreur ne doit pas modifier des données. Son nom accessible est « Sélectionner « {titre} » ».
+2. **Une action métier passe par la barre ou par le menu « ⋯ » de la ligne** (ex. *Terminer* dans la barre, ou dans le « ⋯ » d'une seule tâche, immédiat avec un `Toast` *Annuler*). Terminer un seul élément reste possible depuis son détail.
+3. **Quand les lignes ont déjà une case, il n'y a ni bouton « Sélectionner » ni mode à activer** : la barre apparaît dès la première case cochée.
+4. **Le mode sélection est réservé aux listes sans case**, par exemple les listes mobiles où l'on entre en sélection par appui long (500 ms).
+5. La ligne sélectionnée prend le fond de sélection `Action/neutral`, comme une ligne de `Table` sélectionnée ; cliquer ailleurs sur la ligne ouvre toujours l'élément.
+6. Échap vide la sélection (si aucun dialogue ni menu n'est ouvert) ; elle est aussi vidée quand la vue ou un filtre change.
+7. Les actions de la barre sont propres à chaque liste (ex. tâches : Terminer · Reporter · Changer de statut · Supprimer) ; les règles ci-dessus ne dépendent pas d'elles. Une action qui n'a de sens que pour une partie de la sélection suit « Sélection mixte ».
+
 ## States
 
 Masquée (0 sélectionné), visible (≥ 1), action désactivée (`State=Disabled`, raison en `Tooltip`), en cours d'exécution, succès (`Toast`), erreur (`Toast` d'erreur, sélection conservée).
@@ -51,7 +61,7 @@ Voir la section de la brique (`role="toolbar"`, compteur en direct, focus non d�
 
 ## Responsive behavior
 
-Desktop : largeur au contenu, centrée sur la zone de contenu (hors sidebar), à `Spacing/section-xs` du bas de la fenêtre. Mobile : 361 px (marges de 16), à 16 px du bas + `safe-area-inset-bottom`, au-dessus d'une éventuelle barre de retour.
+Desktop : largeur au contenu, centrée sur la zone de contenu (hors sidebar), à `Spacing/section-xs` du bas de la fenêtre. Mobile : 361 px (marges de 16), à 16 px du bas + `safe-area-inset-bottom`. **Pendant une sélection, la barre d'actions remplace la barre « Retour à … » des pages de détail** (décision 2026-11-27, ADR-066 § 5) : jamais deux barres fixes empilées en bas d'un petit écran. Quand la sélection retombe à 0, la barre de retour revient. Un `Toast` visible s'empile au-dessus de la barre en place.
 
 ## Tokens
 
@@ -59,7 +69,7 @@ Voir la section de la brique. Aucun token créé.
 
 ## Related components/patterns
 
-`Table`, `Button`, `Menu`, `Dialog`, `Toast`, `Tooltip` ; patterns `Filter bar`, `DataTable`, `Confirmation`.
+`Table`, `Button`, `Menu`, `Dialog`, `Toast`, `Tooltip` ; patterns `Filter bar`, `DataTable`, `Confirmation`, `Collection card` (sélection dans une carte).
 
 ---
 

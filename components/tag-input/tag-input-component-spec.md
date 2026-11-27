@@ -39,7 +39,14 @@ Le TagInput s'utilise avec une **liste de suggestions** qui permet de retrouver 
 
 Pas encore de composant Listbox dédié : composition de `Select-option` (sans checkbox, radio ni switch ; icône `Plus` en `Icon/brand` pour l'option de création) dans un conteneur `Background/elevated`, bordure `Border/subtle`, `Radius/control`, padding `Spacing/component-2xs`. Libellé de groupe en `Misc/Caption` / `Text/tertiary`, message « aucun résultat » en `Body/SM` / `Text/secondary`, séparateur 1px `Border/subtle`. La liste est placée 4px sous le champ, au-dessus du contenu suivant : elle ne décale pas la mise en page.
 
-**À valider** : niveau d'élévation de la liste (proposition : `Elevation/2`, niveau « overlay » de la fondation Elevation).
+**Positionnement et débordement (2026-11-27, recette ASMA OS R006)** :
+- **La liste est rendue au-dessus de tout** (couche d'overlay, hors du flux) : dans un `Dialog` ou un `Drawer`, elle passe **au-dessus du pied** et n'est jamais coupée par le corps qui défile (pas de `overflow` qui la rogne ; en code, un portail ou un positionnement fixe plutôt qu'un `absolute` dans le corps).
+- **Elle s'ouvre au-dessus du champ** quand l'espace manque en dessous (écran bas, champ près du pied), avec le même écart de 4 px.
+- **Hauteur maximale 240 px**, défilement interne au-delà ; la navigation aux flèches fait défiler l'option active dans la vue.
+- **Elle suit le champ** quand le corps défile ou que la fenêtre est redimensionnée (position recalculée) ; si le champ sort de la zone visible, la liste se ferme.
+- Largeur = celle du champ.
+
+**Élévation (tranché le 2026-11-27)** : `Elevation/2`, niveau « Floating » de la fondation Elevation, le même que `Select`, `Menu` et `Popover` — la liste est non bloquante, donc sans voile.
 
 ## Accessibilité
 

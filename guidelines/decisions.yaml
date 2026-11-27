@@ -62,6 +62,7 @@ pattern_selection:
     components: [Bulk-action-bar, Table, Button, Menu, Dialog, Toast]
     spec: patterns/bulk-actions/bulk-actions-pattern-spec.md
     status: built
+    notes: "A selection checkbox only selects; business actions go through the bar or the row More menu (ADR-063/065). Rows that already have checkboxes get no 'Select' button or mode; selection mode is for lists without checkboxes (mobile long press). On mobile the bar replaces the 'Back to…' bar during a selection (ADR-066 §5)."
     not_for: "Action on one item -> row actions. Filters, sort, view toggle -> FilterBar."
   Search:
     need: "Type a query in a Search field and preview grouped results with a link to all results."
@@ -76,6 +77,7 @@ pattern_selection:
     components: [Card-collection, Block-header, Card-item, Button, Count, Tag]
     spec: patterns/collection-card/collection-card-pattern-spec.md
     status: built
+    notes: "A card may allow selection only when its items have a bulk action (e.g. project tasks): checkboxes select, the Bulk-action-bar acts on the checked items of that card (ADR-066 §4)."
     not_for: "Generic title/body/actions container -> Card. Long or tabular list -> DataTable."
   DataTable:
     need: "Browse, filter, select and page through a large tabular data set."
@@ -170,7 +172,7 @@ component_selection:
   DateTimePicker: "Date/time selection as one conceptual control."
   Slider: "Continuous or range numeric selection."
   Stepper: "Discrete quantity increment/decrement."
-  TagInput: "Multiple discrete values represented as removable tags."
+  TagInput: "Multiple discrete values represented as removable tags. Suggestion list: overlay above the Dialog/Drawer footer, flips above the field when short of space, max 240 px with inner scroll, follows the field on scroll, Elevation/2."
   Tag: "Static, non-interactive label for categorization or metadata — read-only, solid fill."
   Chip: "Interactive element for an active user choice (applied filter, selected option, value in a multi-value field) — outlined, never solid fill (reserved for Tag). See patterns/README or Tag page guidelines for the full distinction."
   ThemeSwitcher: "Toggles the active Light/Dark variable mode for the whole file — functional via Figma SET_VARIABLE_MODE reactions, not just a visual state change. Variant Motion=Tension allowed — see foundations.yaml → motion."
@@ -178,8 +180,8 @@ component_selection:
   Tabs: "Peer-view navigation within the same context."
   Menu: "Command/action list from a trigger."
   Command: "Searchable command selection."
-  Dialog: "Focused modal task or decision."
-  Drawer: "Contextual secondary task/content."
+  Dialog: "Focused modal task or decision. Fields -> guarded close (pattern Confirmation, discard)."
+  Drawer: "Contextual secondary task/content. Optional Dialog-toolbar (existing item only): no fill, Border/subtle hairlines top and bottom (2026-11-27)."
   Popover: "Contextual floating content/control."
   Tooltip: "Brief non-essential explanation."
   Alert: "Persistent feedback."

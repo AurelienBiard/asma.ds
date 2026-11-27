@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-27 — Retours de recette ASMA OS (ADR-063 à 066, R006)
+
+- **Dialog-toolbar** (ADR-064) : **aucun fond**, filets `Border/subtle` 1 px **en haut et en bas** (la bande `Background/sunken` est retirée). Le composant Figma portait déjà ces valeurs ; hauteur réelle 70 px (68 + 2 filets). Spec `Dialog`, textes de guidelines Figma (`↳ Dialog`) et `decisions.yaml` (Dialog, Drawer) alignés.
+- **Pattern BulkActions** (ADR-063, 065) : la case d'une liste sélectionnable **ne fait que sélectionner** ; l'action métier passe par la barre ou le « ⋯ » ; pas de bouton « Sélectionner » ni de mode quand les lignes ont déjà une case ; le mode sélection reste pour les listes sans case (appui long mobile). Nouvelle section « Case de sélection et mode sélection ».
+- **Barre d'actions et barre de retour mobile** (ADR-066 § 5) — **décision** : pendant une sélection, la barre d'actions **remplace** la barre « Retour à … » (plutôt que de s'empiler au-dessus : jamais deux barres fixes en bas d'un petit écran) ; la barre de retour revient à 0 sélection.
+- **Pattern Collection card** (ADR-066 § 4) : sélection possible **seulement** dans une carte dont les éléments ont une action en masse (ex. tâches d'un projet) ; la barre agit sur les éléments cochés de la carte.
+- **TagInput** (R006) : liste de suggestions rendue au-dessus de tout (au-dessus du pied d'un Dialog/Drawer, jamais coupée par le corps), ouverte au-dessus du champ si la place manque, hauteur max 240 px avec défilement interne, suit le champ au défilement. **Élévation tranchée : `Elevation/2`** (Floating, comme Select, Menu, Popover).
+- Figma : sections ajoutées / mises à jour sur `↳ Bulk-actions`, `↳ Collection card`, `↳ Text inputs` (TagInput), `↳ Dialog`. `decisions.yaml` : notes sur BulkActions, CollectionCard, Dialog, Drawer, TagInput. Aucun nouveau token.
+
 ## 2026-11-26 — Abandon de saisie (ADR-061 d'ASMA OS)
 
 - **Règle de fermeture avec saisie** : tout `Dialog` et `Drawer` à champs est « gardé ». Après une saisie ou un choix (valeurs préremplies exclues), ✕, Échap, clic sur le voile et Annuler demandent « Abandonner la saisie ? » (*Continuer la saisie* Ghost au focus / *Abandonner* Danger) ; sans saisie, fermeture immédiate ; un envoi réussi ferme sans confirmation ; les dialogues de confirmation ne sont jamais gardés ; un dialogue empilé ne garde que lui-même.

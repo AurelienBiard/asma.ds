@@ -31,9 +31,18 @@ Présenter une collection ou un groupe d'informations sur une page de détail ou
 
 ## Interaction flow
 
-1. Les lignes ouvrent l'entité (lien ou bouton englobant).
+1. Les lignes ouvrent l'entité (lien ou bouton englobant) ; dans une carte avec sélection, la case sélectionne sans ouvrir.
 2. Au-delà de 5 éléments, le pied propose « Tous les … (N) » vers la liste complète.
 3. Mobile : l'en-tête replie la carte (`State=Collapsed`).
+
+## Sélection dans une carte (ASMA OS, ADR-066 § 4 — 2026-11-27)
+
+Une carte peut permettre la sélection de ses lignes **uniquement si les éléments de la collection ont une action en masse** (ex. les tâches d'un projet : Terminer, Reporter, Changer de statut, Supprimer). Les autres cartes (contacts, notes, informations, relations…) restent sans sélection.
+
+- Les lignes portent une `Checkbox` toujours visible, **qui sélectionne seulement** (règles du pattern `BulkActions`, section « Case de sélection et mode sélection » ; nom « Sélectionner « {titre} » ») ; pas de bouton « Sélectionner ». Le reste de la ligne ouvre l'élément.
+- La `Bulk-action-bar` apparaît dès la première ligne cochée et agit **sur les éléments cochés de cette carte seulement** ; « Tout sélectionner (n) » prend les lignes visibles de la carte (5 au plus). La sélection se vide quand la carte se replie ou que son filtre change.
+- Mobile : pendant la sélection, la barre remplace la barre « Retour à … » de la page de détail (voir `BulkActions`, Responsive behavior).
+- Une action unitaire reste dans le « ⋯ » de la ligne.
 
 ## States
 
@@ -57,7 +66,7 @@ Voir les sections des briques. Aucun token créé.
 
 ## Related components/patterns
 
-`Card`, `List-group-header` (en-tête de groupe dans une liste, pas un titre de section), `Search-results` (réutilise les lignes `Card-item`) ; patterns `Search`, `Kanban`.
+`Card`, `List-group-header` (en-tête de groupe dans une liste, pas un titre de section), `Search-results` (réutilise les lignes `Card-item`) ; patterns `Search`, `Kanban`, `BulkActions` (carte avec sélection).
 
 ---
 
