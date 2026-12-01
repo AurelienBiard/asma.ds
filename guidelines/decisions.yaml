@@ -8,7 +8,7 @@ process: [understand_intent, search_pattern, search_component, check_variants_pr
 # intent = English synonyms an agent may search for. Spec path: patterns/<folder>/<folder>-pattern-spec.md (Login: patterns/authentication/login-pattern-spec.md).
 pattern_selection:
   Login:
-    need: "Let a user sign in with a labelled form (email, password, secondary links)."
+    need: "Let a user sign in with a labelled form (title Heading/SM, email, password, optional secondary links)."
     intent: [login, sign in, signin, authentication, auth, log in, password form, connexion, se connecter, identification, formulaire de connexion, mot de passe]
     components: [Field, TextInput, PasswordInput, Button, Link]
     spec: patterns/authentication/login-pattern-spec.md

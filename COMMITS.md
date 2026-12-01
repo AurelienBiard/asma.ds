@@ -4,10 +4,12 @@ Journal lisible des commits du repo `AurelienBiard/asma.ds`, du plus récent au 
 
 Généré depuis l'historique git local (`.git/logs/HEAD`) et mis à jour à chaque MAJ asma.ds. Heures de Paris.
 
-**57 commits** — du 16/09/2026 au 01/12/2026.
+**59 commits** — du 16/09/2026 au 01/12/2026.
 
 | # | Date | Commit | Message |
 |---|---|---|---|
+| 59 | 01/12/2026 14:32 | [`bfd4e6a`](https://github.com/AurelienBiard/asma.ds/commit/bfd4e6a06cf671cfec1b4710e1aafe3eb9e7e268) | docs: relecture asma-guardian et règle de fin de session |
+| 58 | 01/12/2026 14:13 | [`a3d6e6e`](https://github.com/AurelienBiard/asma.ds/commit/a3d6e6e1e0a074c4f04eaccd3ecebb84582279d1) | docs(guidelines): retrait du fichier v4.0, contenu unique repris dans foundations/agent, Border/large ; pattern Form : création = Dialog, édition = Drawer |
 | 57 | 01/12/2026 10:12 | [`17b7533`](https://github.com/AurelienBiard/asma.ds/commit/17b7533c66395f938dce98716acd6b0ec44abe18) | chore: Claude outputs hors suivi, AGENTS.md |
 | 56 | 27/11/2026 14:49 | [`42b4a4b`](https://github.com/AurelienBiard/asma.ds/commit/42b4a4b5aca68301deb66e06e394084c697f13b1) | docs: retours de recette ASMA OS (ADR-063 à 066) — Dialog-toolbar, BulkActions, Collection card, TagInput |
 | 55 | 26/11/2026 17:16 | [`c519960`](https://github.com/AurelienBiard/asma.ds/commit/c5199604d79116fb7b095463d7626f621f14eb99) | docs(patterns): abandon de saisie sur Dialog/Drawer à champs (ADR-061 ASMA OS) |

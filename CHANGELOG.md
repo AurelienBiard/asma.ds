@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-01 (2) — Pattern Login : titre et liens facultatifs
+
+- **Pattern Login** (`patterns/authentication/login-pattern-spec.md`) : titre du formulaire en `Heading/SM` ajouté à la composition (même niveau que le titre d'une `Card` ou d'un `Dialog` ; `Display/*` réservé aux grands titres de page) ; liens « mot de passe oublié » et « créer un compte » désormais **facultatifs** (ASMA OS les exclut, ADR-069).
+- `decisions.yaml` › `pattern_selection.Login.need` aligné.
+- Origine : relecture asma-guardian d'ASMA OS (titre de la page `/connexion` passé de `Display/SM` à `Heading/SM`).
+- Figma : la page `↳ Authentication` et les frames de connexion d'ASMA OS restent à aligner (titre lié à `Heading/SM`). Aucun token, aucun composant modifié.
+
 ## 2026-12-01 — Unification des guidelines (retrait du fichier v4.0) et conteneur des formulaires
 
 - **Retrait de `guidelines/design-system-ai-guidelines.yaml`** (v4.0, antérieur à l'architecture v5 du 22/09/2026 et maintenu en parallèle depuis). Les cinq fichiers v5 (`core`, `foundations`, `agent`, `decisions`, `accessibility`) sont désormais seuls à faire foi. Contenu en double supprimé ; contenus périmés abandonnés (rôles typographiques body progressifs, rôles sémantiques incomplets, inventaire de 14 composants).

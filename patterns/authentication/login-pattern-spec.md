@@ -6,10 +6,11 @@ Page de référence `💻 PATTERNS / ↳ Authentication`. Démontre la bonne fa�
 
 ## Composition
 
+- Titre du formulaire (ex. « Connexion ») — Text Style `Heading/SM`, comme le titre d'une `Card` ou d'un `Dialog`. `Display/*` est réservé aux grands titres de page (`foundations.yaml` › `typography.usage`). Ajouté le 2026-12-01.
 - Instance `field` — Email — slot rempli par une instance `TextInput`.
 - Instance `field` — Password — slot rempli par une instance `PasswordInput`.
 - `Button` (Type=Primary) — action de soumission.
-- `Link` — actions secondaires ("mot de passe oublié", "créer un compte").
+- `Link` — actions secondaires **facultatives** ("mot de passe oublié", "créer un compte"), selon le produit. Exemple : ASMA OS les exclut, les comptes et les mots de passe y étant gérés en ligne de commande (ADR-069 d'ASMA OS). Sans ces liens, le formulaire reste conforme au pattern. Précisé le 2026-12-01.
 
 ## Pourquoi cette référence compte
 
