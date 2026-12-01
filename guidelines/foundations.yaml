@@ -152,6 +152,13 @@ spacing:
     component-md: {mobile: md, desktop: md}
     component-lg: {mobile: lg, desktop: xl}
     component-xl: {mobile: xl, desktop: 3xl}
+  rules:
+    - "Use the smallest token that creates the intended hierarchy; avoid arbitrary values."
+    - "component-* = space INSIDE a component or between elements of the same block (padding, internal gap, icon/label gap, rhythm between items of a list). Same on every breakpoint up to md; only lg and xl grow on Desktop."
+    - "section-* = space BETWEEN page-level blocks (between sections, section title to content, band margins). Every value changes between Mobile and Desktop."
+    - "A component never contains section-* tokens: if it needs one inside, it is a page assembly, not a component."
+    - "Values overlap (component-xl and section-sm are both 32 on Desktop; component-lg and section-xs are both 24): choose by the ROLE of the space, never by the number."
+    - "Manual assemblies (Table, Timeline, Filter bar): rhythm between items = component-*; space between the assembly and its surroundings = section-*."
 
 background:
   status: "2026-11-19 — strata describe the existing Semantic Background/* tokens; nesting rules and the dotted canvas are a proposal pending validation. No new token."
@@ -196,7 +203,7 @@ radius:
 border:
   primitive_only: true
   semantic_usage: "Border/subtle is a mostly cosmetic separator (table rows, default input border): low contrast is accepted by design (decision 2026-11-02). Use Border/default whenever the border must stay clearly perceptible."
-  values: {none: 0, thin: 1, medium: 2, thick: 3}
+  values: {none: 0, thin: 1, medium: 2, large: 3}
 opacity:
   primitive_only: true
   unit: "0–100 percentage"
@@ -279,7 +286,12 @@ figma_scopes:
     Primitive: {Family: FONT_FAMILY, Font-weight: FONT_WEIGHT, Line-Height: LINE_HEIGHT, Border: [STROKE_FLOAT, FONT_VARIATIONS], Opacity: [OPACITY, FONT_VARIATIONS], Motion: "[] (hidden from pickers — consumed in code and prototype transitions, not bound to layer properties)"}
     Semantic: {Background: FRAME_FILL, Text: TEXT_FILL, Border: STROKE_COLOR, Icon: SHAPE_FILL, Action: ALL_FILLS}
     Responsive: {Font-size: FONT_SIZE, Line-Height: LINE_HEIGHT, Spacing: [WIDTH_HEIGHT, GAP], Radius: CORNER_RADIUS, Grid: [WIDTH_HEIGHT, GAP]}
-  undocumented: {FONT_VARIATIONS: "Observed in the live file; do not invent it as an import contract."}
+  undocumented: {FONT_VARIATIONS: "Observed in the live file on Radius, Border, Opacity and Grid/columns primitives, bundled with the real scope once a scope is edited in the Figma UI; absent from Figma's published list. Cosmetic only; do not invent it as an import contract."}
+  agent_rule: "When creating a variable, pick the narrowest valid scope matching its real usage; ALL_SCOPES only when genuinely used across many property types (e.g. Primitive Color). Never write a scope outside `valid`: Figma rejects it. Changing a scope later is a normal edit, not a breaking change."
+  recommended_tighter:
+    note: "Optional refinement (edit each variable's Scopes field in Figma, no re-import); cleaner picker suggestions. Responsive is already tight."
+    Primitive: {Color: ALL_SCOPES, Font-size: FONT_SIZE, Line-Height: LINE_HEIGHT, Font-weight: FONT_WEIGHT, Family: FONT_FAMILY, Spacing: [GAP, WIDTH_HEIGHT], Radius: CORNER_RADIUS, Border: STROKE_FLOAT, Opacity: OPACITY, Grid-columns: ALL_SCOPES}
+    Semantic: {Background: [FRAME_FILL, SHAPE_FILL], Text: TEXT_FILL, Border: STROKE_COLOR, Icon: SHAPE_FILL, Action: [FRAME_FILL, SHAPE_FILL], Feedback-background: [FRAME_FILL, SHAPE_FILL], Feedback-border: STROKE_COLOR, Feedback-icon: SHAPE_FILL, Feedback-text: TEXT_FILL}
 
 figma_export_import:
   plugin: "Export/Import Variables"

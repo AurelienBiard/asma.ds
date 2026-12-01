@@ -55,4 +55,4 @@ Si un Bullet est affiché, l'information qu'il représente (nouveauté, notifica
 
 **Corrections effectuées lors de la construction** : les composants `Add` (icône), `Type=Brand` et `Form=Bullet, Type=Success, Variant=Opacity` (indicateurs) provenaient initialement d'une bibliothèque Figma externe (`remote: true`). Ils ont été remplacés par des composants 100% locaux : icône Phosphor (Foundation/Icons) et instances du composant `Dot Indicator` du design system. Toute icône ou indicateur ajouté à ce composant DOIT provenir des composants locaux du fichier — jamais d'une bibliothèque externe/remote.
 
-Référence complète des tokens Primitive/Semantic/Responsive : `guidelines/design-system-ai-guidelines.yaml`.
+Référence complète des tokens Primitive/Semantic/Responsive : `guidelines/foundations.yaml`.

@@ -100,6 +100,7 @@ pattern_selection:
     spec: patterns/form/form-pattern-spec.md
     status: spec
     not_for: "A single field -> the input component. Sign in -> Login. Upload only -> FileUpload."
+    notes: "Container: creation = Dialog, edition = Drawer, Mobile = full screen for both (see the pattern spec)."
   FileUpload:
     need: "Let the user add one or several files (drag and drop or browse), see progress and errors."
     intent: [file upload, upload, dropzone, drag and drop files, attach file, image upload, import file, envoi de fichier, téléversement, glisser-déposer des fichiers, joindre un fichier, import]
@@ -180,8 +181,8 @@ component_selection:
   Tabs: "Peer-view navigation within the same context."
   Menu: "Command/action list from a trigger."
   Command: "Searchable command selection."
-  Dialog: "Focused modal task or decision. Fields -> guarded close (pattern Confirmation, discard)."
-  Drawer: "Contextual secondary task/content. Optional Dialog-toolbar (existing item only): no fill, Border/subtle hairlines top and bottom (2026-11-27)."
+  Dialog: "Focused modal task or decision. Creating an item = Dialog (creation modal, no Dialog-toolbar); editing an existing item = Drawer; Mobile: full-screen form for both (ASMA OS convention, 2026-12-01). Fields -> guarded close (pattern Confirmation, discard)."
+  Drawer: "Contextual secondary task/content. Editing an existing item = Drawer (right, 480 px, form prefilled); creating = Dialog. Optional Dialog-toolbar (existing item only): no fill, Border/subtle hairlines top and bottom (2026-11-27)."
   Popover: "Contextual floating content/control."
   Tooltip: "Brief non-essential explanation."
   Alert: "Persistent feedback."

@@ -86,4 +86,4 @@ Si le dot représente une notification ou un état, cette information doit être
 
 Pas de propriété `Visible`/`Hidden` sur ce composant : la visibilité est de la responsabilité du composant qui l'instancie (ex. futur composant Icon avec un booléen dédié), pas une variante propre au Dot Indicator.
 
-Référence complète des tokens Primitive/Semantic/Responsive : `guidelines/design-system-ai-guidelines.yaml`.
+Référence complète des tokens Primitive/Semantic/Responsive : `guidelines/foundations.yaml`.

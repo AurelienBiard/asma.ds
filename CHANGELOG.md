@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-01 — Unification des guidelines (retrait du fichier v4.0) et conteneur des formulaires
+
+- **Retrait de `guidelines/design-system-ai-guidelines.yaml`** (v4.0, antérieur à l'architecture v5 du 22/09/2026 et maintenu en parallèle depuis). Les cinq fichiers v5 (`core`, `foundations`, `agent`, `decisions`, `accessibility`) sont désormais seuls à faire foi. Contenu en double supprimé ; contenus périmés abandonnés (rôles typographiques body progressifs, rôles sémantiques incomplets, inventaire de 14 composants).
+- **Repris dans `foundations.yaml`** : règles `spacing.rules` (`component-*` vs `section-*`, choisir par le rôle et non par la valeur, pas de `section-*` dans un composant, assemblages manuels) ; `figma_scopes` : règle de l'agent (scope le plus étroit), scopes resserrés recommandés, précision sur `FONT_VARIATIONS`.
+- **Repris dans `agent.yaml`** : `component_description` (remplir le champ description de chaque ComponentSet, 2 à 4 phrases) ; contrainte `swap_instance_keeps_size`.
+- **Correction** : `foundations.yaml` › `border.values` nommait `thick` le pas de 3 px ; le token est `Border/large` (`tokens/primitive.json`).
+- **Pattern Form et `decisions.yaml`** (Form, Dialog, Drawer) : conteneur selon l'intention — création = `Dialog`, modification = `Drawer` (droite, 480 px), mobile = plein écran (convention ASMA OS).
+- Renvois mis à jour vers `foundations.yaml` : specs Dot Indicator et Icon, commentaire de `scripts/build_css.py`.
+- Non repris (historique, consultable dans Git) : justification de l'import Phosphor par copier-coller, anciennes couches Opacity/Border, détail de l'import par le plugin Export/Import Variables (non utilisé ; la limite connue reste dans `foundations.yaml` › `figma_export_import`).
+- Aucun token, aucun composant modifié.
+
 ## 2026-11-27 — Retours de recette ASMA OS (ADR-063 à 066, R006)
 
 - **Dialog-toolbar** (ADR-064) : **aucun fond**, filets `Border/subtle` 1 px **en haut et en bas** (la bande `Background/sunken` est retirée). Le composant Figma portait déjà ces valeurs ; hauteur réelle 70 px (68 + 2 filets). Spec `Dialog`, textes de guidelines Figma (`↳ Dialog`) et `decisions.yaml` (Dialog, Drawer) alignés.

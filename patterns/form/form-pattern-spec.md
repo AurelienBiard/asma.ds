@@ -26,6 +26,13 @@ Collecter une saisie structurée : champs labellisés, validation, retour d'info
 
 ## Structure
 
+**Conteneur selon l'intention** (convention ASMA OS, reportée le 2026-12-01) :
+
+| Intention | Desktop | Mobile |
+|---|---|---|
+| Créer un élément | `Dialog` (modale de création) | Formulaire plein écran |
+| Modifier un élément existant | `Drawer` (droite, 480 px, formulaire prérempli) | Formulaire plein écran |
+
 Pile verticale de `Field` (espacement entre champs : proposé `Spacing/component-md`), actions à la fin. Dans un `Dialog`/`Drawer`, les champs sont dans le corps et les actions (Annuler / Créer) dans le pied. **Pas de `Dialog-toolbar` dans les formulaires de création** : il n'y a encore rien à terminer ni à supprimer (voir la spec `Drawer`) ; la barre est réservée à un élément existant.
 
 ## Interaction flow

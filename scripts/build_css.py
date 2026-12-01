@@ -6,7 +6,7 @@ Génère dist/tokens.css à partir de tokens/primitive.json, semantic.json, resp
 - Semantic   -> :root (Light, valeurs par défaut) + [data-theme="dark"] (Dark)
 - Responsive -> :root (Mobile, base mobile-first) + @media (min-width: 768px) (Desktop)
 
-Nommage (voir guidelines/design-system-ai-guidelines.yaml pour le détail) :
+Nommage (voir guidelines/foundations.yaml pour le détail) :
 - Primitive Color            -> --color-{family}-{step}
 - Primitive Typography       -> --font-family-scale-{role} / --font-size-scale-{step} / etc.
 - Primitive Spacing/Radius/Border/Opacity/Grid -> --{cat}-scale-{step}
