@@ -12,3 +12,6 @@ __pycache__/
 
 # Divers
 *.log
+
+# Fichiers livrés par Claude (Cowork) dans ce dossier
+Claude outputs/
