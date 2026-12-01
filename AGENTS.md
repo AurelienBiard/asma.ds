@@ -24,3 +24,4 @@ Les fichiers `guidelines/*.yaml` et `components/<nom>/<nom>-component-spec.md` d
 - Ce fichier est la source des règles pour tous les agents (Claude Code, Codex…). `CLAUDE.md` ne fait que l'importer : une règle se modifie ici.
 - Dépôts voisins dans `C:\Users\aurel\Projets\` : `asma-ds`, `asma-os`, `asma-os-app`, `concatenation-site`, `clm`, `l214`.
 - Contexte transversal (profil, décisions, état des projets) : référentiel AI-CONTEXT sur Proton Drive (`…\My files\AI-CONTEXT-V3`, commencer par `00-INDEX/INDEX.md`). Il ne remplace pas la documentation de ce dépôt.
+- Fin de session : le contexte AI-CONTEXT n'est mis à jour que sur demande explicite (Claude : `/update-context` ; ChatGPT/Codex : `05-AGENTS/CHATGPT-UPDATE-PROTOCOL.md`).
