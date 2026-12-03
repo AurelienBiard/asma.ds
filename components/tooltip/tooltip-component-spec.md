@@ -4,6 +4,8 @@
 
 Info-bulle contextuelle. 36 variantes (3 State × 12 Position).
 
+**Déclencheur** : ce composant décrit la bulle. L'élément qui l'ouvre (icône d'information, libellé en pointillé) est `Info-tip` (`components/info-tip/`).
+
 ## Propriétés du composant Figma
 
 - **State** (variant) : `Default` / `Error` / `Warning`

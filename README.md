@@ -97,6 +97,7 @@ Construits dans Figma à partir des specs du repo — voir la source de vérité
 | Count | ✅ 18 variantes | `components/count/` |
 | Dot Indicator | ✅ 6 variantes | `components/dot-indicator/` |
 | Icon | ✅ wrapper Phosphor | `components/icon/` |
+| Info-tip | ✅ 8 variantes | `components/info-tip/` |
 | Tooltip | ✅ 36 variantes | `components/tooltip/` |
 | Alert | ✅ 4 variantes | `components/alert/` |
 | Toast | ✅ 4 variantes | `components/toast/` |

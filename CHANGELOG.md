@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03 — Nouveau composant Info-tip
+
+- **Info-tip** : déclencheur d'un `Tooltip` (le `Tooltip` ne décrivait que la bulle). Icône `Info` dans une zone de 24 × 24 (`Style=Icon`) ou libellé souligné en pointillé (`Style=Text`) ; 4 états (Default, Hover, Focus, Open). Comportement `Trigger=Hover` (survol + focus, Échap) ou `Click` (toggletip : contenu long, lien, toucher) ; sur tactile, Hover se comporte comme Click. Vrai bouton avec nom accessible, `aria-describedby` / `aria-expanded`. Spec `components/info-tip/info-tip-component-spec.md`, entrée `Info-tip` dans `decisions.yaml`, ligne README.
+- Figma : page `↳ Info-tip` (ComponentSet 8 variantes, exemple avec `Tooltip`, guidelines), classée après `↳ Image`. `Trigger` est un comportement documenté, pas une variante Figma.
+- Aucun nouveau token. Points à valider listés dans la spec : délai d'ouverture au survol, retournement de position du `Tooltip`.
+
 ## 2026-12-01 (2) — Pattern Login : titre et liens facultatifs
 
 - **Pattern Login** (`patterns/authentication/login-pattern-spec.md`) : titre du formulaire en `Heading/SM` ajouté à la composition (même niveau que le titre d'une `Card` ou d'un `Dialog` ; `Display/*` réservé aux grands titres de page) ; liens « mot de passe oublié » et « créer un compte » désormais **facultatifs** (ASMA OS les exclut, ADR-069).
