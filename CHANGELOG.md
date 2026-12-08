@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 — Poids des rôles Display et Heading
+
+- **`foundations.yaml` › `typography.role_weights`** : les rôles `display-lg/md/sm` et `heading-xl/lg/md/sm` sont documentés en **Bold (700)**. Le poids fait partie du Text Style (vérifié dans Figma : les 7 styles Display et Heading sont en Inter Bold) ; ce n'est pas un token Responsive. Règle : ne jamais surcharger le poids sur une instance ; en code, `Font-weight/bold` avec le rôle. La ligne `usage.Heading` le précise.
+- Origine : `Heading/SM` n'avait pas de poids dans la doc alors que le Text Style Figma est en Bold.
+- Aucun token, aucun composant modifié.
+
 ## 2026-12-03 — Nouveau composant Info-tip
 
 - **Info-tip** : déclencheur d'un `Tooltip` (le `Tooltip` ne décrivait que la bulle). Icône `Info` dans une zone de 24 × 24 (`Style=Icon`) ou libellé souligné en pointillé (`Style=Text`) ; 4 états (Default, Hover, Focus, Open). Comportement `Trigger=Hover` (survol + focus, Échap) ou `Click` (toggletip : contenu long, lien, toucher) ; sur tactile, Hover se comporte comme Click. Vrai bouton avec nom accessible, `aria-describedby` / `aria-expanded`. Spec `components/info-tip/info-tip-component-spec.md`, entrée `Info-tip` dans `decisions.yaml`, ligne README.

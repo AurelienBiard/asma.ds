@@ -122,7 +122,18 @@ typography:
     body-2xs: {mobile: "8px — NOTE: no Primitive Font-size step matches 8 (2xs=6, xs=9); direct value like body-xs", desktop: "8px (same note)", line_height: "12px (no Primitive step — between sm=12 … use sm)"}
     caption: {mobile: sm, desktop: sm, line_height: lg}
     label: {mobile: md, desktop: md, line_height: "20px (same as body-md — see below)"}
-  usage: {Display: "Major page-level statements/hero.", Heading: "Hierarchy.", Body: "Readable content.", "Body/2XS": "Smallest text (8/12), reserved for the Count ExtraSmall value — never for readable text, use only when there is no other choice (decision 2026-11-02), constant across breakpoints.", "Body/XS": "Incidental small text (validation/error messages on Input components) — constant across breakpoints, not primary reading content.", Label: "Controls and compact labels.", Caption: "Supporting metadata."}
+  # Poids par rôle (2026-12-08) : le poids fait partie du Text Style (Figma : Inter Bold sur les 7 styles Display et Heading).
+  # Il n'est pas un token Responsive ; en code, utiliser Typography/Font-weight/bold (700) avec le rôle.
+  role_weights:
+    display-lg: bold
+    display-md: bold
+    display-sm: bold
+    heading-xl: bold
+    heading-lg: bold
+    heading-md: bold
+    heading-sm: bold
+    rule: "Display/* and Heading/* are always Bold (700): never override the weight on an instance. Body, Caption and Label weights are documented in their own specs (Label = Semi Bold)."
+  usage: {Display: "Major page-level statements/hero.", Heading: "Hierarchy. Bold (700) on every level, Heading/XL to Heading/SM (see role_weights).", Body: "Readable content.", "Body/2XS": "Smallest text (8/12), reserved for the Count ExtraSmall value — never for readable text, use only when there is no other choice (decision 2026-11-02), constant across breakpoints.", "Body/XS": "Incidental small text (validation/error messages on Input components) — constant across breakpoints, not primary reading content.", Label: "Controls and compact labels.", Caption: "Supporting metadata."}
 
   # Résumé en px (valeurs réelles appliquées dans tokens/responsive.json et Figma — 2026-09-25)
   current_scale_px:
