@@ -1,7 +1,7 @@
 ---
 name: asma.ds — style graphique
 version: alpha
-revision: "2026-10-28 — nouvelle DA : pictogrammes et logos remplacent les doodles sur la cover"
+revision: "2026-12-15 — picto customerExperience ajouté (2026-10-28 : nouvelle DA, pictogrammes et logos remplacent les doodles sur la cover)"
 description: Identité graphique globale d'asma.ds et de ses supports (portfolio « Dossier de compétences », cover, pictogrammes et logos). À lire par tout agent avant de produire un écran, une slide, un pictogramme ou un logo.
 references:
   figma_pages: ["✨ COVER", "↳ Logos", "↳ Doodles (historique)", "↳ Dossier de compétences (PROTOTYPES)"]
@@ -80,6 +80,7 @@ Page Figma `↳ Logos` (section Foundation). Trois objets, du plus petit au plus
 | `uxUi` | pôle UX/UI | étoile |
 | `tech` | pôle Design × Tech | forme vectorielle unique |
 | `AI` | pôle Design × IA | union de formes (étoile) |
+| `customerExperience` | pôle Expérience client | bulle de dialogue (rectangle arrondi + amorce), inclinée de −8° |
 
 **`logo / <nom>`** — lockups horizontaux (`logo / concatenation`, `logo / asma-ds`, `logo / asma-os`) : instance `picto` 32×32 puis wordmark en minuscules, `Text/primary`, séparés de 8. Hauteur 32. Le wordmark est **tracé en vecteurs** (texte converti) : il ne se modifie pas comme du texte ; pour un nouveau logo, reconvertir le texte en vecteurs et conserver gap et hauteur. Le lockup de `concatenation` s'écrit `concatenation.fr`.
 

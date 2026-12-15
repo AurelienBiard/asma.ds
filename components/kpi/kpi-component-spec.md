@@ -33,12 +33,12 @@ Propriétés :
 ## Anatomie
 
 - **header** : `Icon` (16 px) puis `Label`, gap `Spacing/component-2xs`.
-- **Value-row** : `Value` (la valeur, toujours l'élément le plus grand du bloc) et, si `Show-chart`, la `Sparkline`. Gap `Spacing/component-sm` (Desktop) / `Spacing/component-2xs` (Mobile).
+- **Value-row** : `Value` (la valeur, toujours l'élément le plus grand du bloc) et, si `Show-chart`, le `Mini-graph` (`Type=Line`, `Surface=Pill`). Gap `Spacing/component-sm` (Desktop) / `Spacing/component-2xs` (Mobile).
 - **footer** : `Tag` (variation) puis `Caption`, gap `Spacing/component-2xs`.
 
-## Minicourbe (`Sparkline`)
+## Minicourbe (`Mini-graph`)
 
-Sous-composant du KPI (ComponentSet `Sparkline`, variant `Trend` = `Neutral` / `Positive` / `Negative` / `Stagnant`, page Figma `↳ KPI`, section `Sparkline`). Une **pastille** contenant une ligne seule, sans axe, sans valeur, sans infobulle.
+Depuis le 2026-12-15, la minicourbe du KPI est le composant **`Mini-graph`** (page Figma `↳ Mini graph`, `Type=Line`, `Surface=Pill`, `Show-marker` désactivé, `Trend` = `Neutral` / `Positive` / `Negative` / `Stagnant`). Il remplace l'ancien sous-composant `Sparkline` (supprimé) ; son rendu dans le KPI est identique. Une **pastille** contenant une ligne seule, sans axe, sans valeur, sans infobulle. Spec : `components/mini-graph/`.
 
 - **Pastille** : fond `Background/subtle`, radius `Radius/card`, padding `Spacing/component-sm` (12), auto-layout vertical, hauteur hug.
 - **Tracé** : 72 × 32 dans la pastille, épaisseur `Border/medium`, extrémités et jonctions arrondies, pas de remplissage. Couleur : `Feedback/Success/icon` (Positive), `Feedback/Danger/icon` (Negative), `Icon/secondary` (Neutral et Stagnant).
@@ -73,7 +73,7 @@ La largeur est un défaut de prévisualisation : dans une grille, le KPI se met 
 
 - Fond `Background/elevated` · bordure `Border/subtle` (épaisseur `Border/thin`) · radius `Radius/card` · padding `Spacing/component-md`.
 - `Label` : `Body/MD` + `Text/secondary`. `Value` : `Display/SM` + `Text/primary`. `Caption` : `Body/SM` + `Text/secondary`.
-- `Sparkline` : fond `Background/subtle`, radius `Radius/card`, padding `Spacing/component-sm`, trait `Border/medium` (voir « Minicourbe »). `Skeleton` : fond `Background/disabled` (voir sa spec).
+- `Mini-graph` (`Surface=Pill`) : fond `Background/subtle`, radius `Radius/card`, padding `Spacing/component-sm`, trait `Border/medium` (voir « Minicourbe »). `Skeleton` : fond `Background/disabled` (voir sa spec).
 - `Tag` : voir `components/tag/tag-component-spec.md` (`Type=Success` / `Danger` / `Neutral`, `Size=Small`).
 - Aucun token créé ; aucune ombre (niveau d'élévation 0, comme `Card`).
 
@@ -99,7 +99,7 @@ La largeur est un défaut de prévisualisation : dans une grille, le KPI se met 
 
 ## Guidelines Figma
 
-Page dédiée `↳ KPI` : section `KPI` (ComponentSet + exemples `Exemple — Desktop`, `Exemple — Mobile` et `Exemple — Chargement`), section `Sparkline` et section `Guidelines`.
+Page dédiée `↳ KPI` : section `KPI` (ComponentSet + exemples `Exemple — Desktop`, `Exemple — Mobile` et `Exemple — Chargement`), et section `Guidelines` (la minicourbe est le composant `Mini-graph`, page `↳ Mini graph`).
 
 ## À valider
 

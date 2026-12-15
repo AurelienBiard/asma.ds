@@ -99,6 +99,25 @@ Construits dans Figma à partir des specs du repo — voir la source de vérité
 | Icon | ✅ wrapper Phosphor | `components/icon/` |
 | Info-tip | ✅ 8 variantes | `components/info-tip/` |
 | Tooltip | ✅ 36 variantes | `components/tooltip/` |
+| Chart-frame | ✅ 2 variantes (Device) | `components/chart-frame/` |
+| Chart-axis | ✅ 2 variantes | `components/chart-axis/` |
+| Chart-legend | ✅ 34 variantes (Chart-legend-item 24 + Chart-legend 10) | `components/chart-legend/` |
+| Chart-tooltip | ✅ 3 variantes | `components/chart-tooltip/` |
+| Area-graph | ✅ 8 variantes (2 Type × 4 State) | `components/area-graph/` |
+| Donut-chart | ✅ 8 variantes (2 Layout × 4 State) | `components/donut-chart/` |
+| Line-graph | ✅ 16 variantes (2 Style × 2 Markers × 4 State) | `components/line-graph/` |
+| Pie-chart | ✅ 8 variantes (2 Layout × 4 State) | `components/pie-chart/` |
+| Bar-vertical | ✅ 16 variantes (4 Type × 4 State) | `components/bar-vertical/` |
+| Bar-horizontal | ✅ 8 variantes (2 Type × 4 State) | `components/bar-horizontal/` |
+| Polar-chart | ✅ 8 variantes (2 Layout × 4 State) | `components/polar-chart/` |
+| Radial-bar-chart | ✅ 8 variantes (2 Layout × 4 State) | `components/radial-bar-chart/` |
+| Mini-graph | ✅ 30 variantes (3 Type × 4 Trend × 2 Surface + Loading), remplace le Sparkline | `components/mini-graph/` |
+| Spider-chart | ✅ 8 variantes (2 Layout × 4 State) | `components/spider-chart/` |
+| Segmented-bar | ✅ 8 variantes (2 Size × 4 State) | `components/segmented-bar/` |
+| Funnel-chart | ✅ 4 variantes (State) + Show-conversion | `components/funnel-chart/` |
+| Heatmap | ✅ 8 variantes (2 Size × 4 State) | `components/heatmap/` |
+| Bullet-chart | ✅ 4 variantes (State) + Show-target | `components/bullet-chart/` |
+| Indicator-graph | ✅ 8 variantes (4 Status × 2 State) | `components/indicator-graph/` |
 | Alert | ✅ 4 variantes | `components/alert/` |
 | Toast | ✅ 4 variantes | `components/toast/` |
 | Banner | ✅ 8 variantes (4 Status × Inline/Page) | `components/banner/` |

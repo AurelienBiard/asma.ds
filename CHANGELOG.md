@@ -1,5 +1,68 @@
 # Changelog
 
+## 2026-12-15 (8) — Mini-graph remplace Sparkline ; variantes Stacked-100, Histogram, Step
+
+- **`Mini-graph` remplace le `Sparkline`** : mêmes quatre versions `Trend` (Neutral, Positive, Negative, Stagnant), plus `Type` Line|Area|Bar, `Surface` None (120 × 32) | Pill (pastille 96 × 56 du KPI), `State` Default|Loading, propriété `Show-marker` : 30 variantes. Les 12 instances du `KPI` et de `Fortify` sont basculées en `Type=Line`, `Surface=Pill`, marqueur désactivé (rendu identique) ; le composant `Sparkline` et sa section sont supprimés. Spec `kpi` et `decisions.yaml` alignées.
+- **Exception assumée** : les couleurs de tendance (`Feedback/Success/icon`, `Feedback/Danger/icon`) sont reprises du `Sparkline` dans le `Mini-graph` ; le sens est toujours doublé d'un texte (variation, `Tag`).
+- **`Bar-vertical`** : `Type` gagne `Stacked-100` (parts normalisées à 100 %, axe en %) et `Histogram` (distribution, classes contiguës) : 16 variantes.
+- **`Line-graph`** : nouveau variant `Style` = `Linear` | `Step` (palier) : 16 variantes.
+- Zip et resynchro de l'artefact toujours repoussés à la grosse MAJ.
+
+## 2026-12-15 (7) — Segmented bar, Funnel, Heatmap, Bullet chart
+
+- **Quatre nouveaux composants**, une page Figma chacun (ordre alphabétique) : `Segmented-bar` (Size Default|Tall × State, 8), `Funnel-chart` (State, 4, `Show-conversion`), `Heatmap` (Size Default|Compact × State, 8), `Bullet-chart` (State, 4, `Show-target`). Specs `components/<nom>/`.
+- Composants autonomes, en auto-layout (largeur adaptative), sans nouveau token : rampe `Data-viz/sequential` pour la Heatmap, plages du Bullet en gris neutres (jamais `Feedback/*`).
+- Zip et resynchro de l'artefact toujours repoussés à la grosse MAJ.
+
+## 2026-12-15 (6) — Spider chart
+
+- **Nouveau composant `Spider-chart`** (graphe radar) : Layout Side|Stacked × State Default|Hover|Loading|Empty (8 variantes), page Figma `↳ Spider chart` après `Radial bar chart`. 5 axes et 3 séries dans la variante, légende `List` `Count=3`. Spec `components/spider-chart/`.
+- À valider : forme déprioritisée (renvoi vers les barres au-delà de 3 séries ou 8 axes). Aucun nouveau token.
+- Zip et resynchro de l'artefact toujours repoussés à la grosse MAJ.
+
+## 2026-12-15 (5) — Famille de graphes : barres, polaire, radial, mini, indicateur
+
+- **Six nouveaux composants**, une page Figma chacun (classées par ordre alphabétique dans `📊 BAR & GRAPH`) : `Bar-vertical` et `Bar-horizontal` (Type Grouped|Stacked × State, 8), `Polar-chart` et `Radial-bar-chart` (Layout Side|Stacked × State, 8), `Mini-graph` (Type Line|Area|Bar × State, 6, `Show-marker`) et `Indicator-graph` (Status Neutral|Success|Warning|Danger × State, 8, `Show-target`). Specs `components/<nom>/`.
+- **`Chart-axis` étendu** : variantes `X-values` (valeurs en bas d'un graphe horizontal) et `Y-categories` (catégories à gauche), soit 4 variantes.
+- **À valider** : `Indicator-graph` est une jauge en demi-cercle (hypothèse, référence illisible) ; `Mini-graph` est générique (depuis le (8), il remplace la `Sparkline` du `KPI`) ; `Polar-chart` et `Radial-bar-chart` sont déprioritisés (la spec renvoie vers les barres). Statuts via `Feedback/*`, jamais `Data-viz`. Aucun nouveau token.
+- Non fait volontairement : zip et resynchro de l'artefact (grosse MAJ de fin de session).
+
+## 2026-12-15 (4) — Pie chart et classement des pages
+
+- **Nouveau composant `Pie-chart`** (page `↳ Pie chart`) : 8 variantes (Layout Side|Stacked × State Default|Hover|Loading|Empty). Spec `components/pie-chart/`. Réutilise `Chart-frame`, `Chart-legend` (List) et `Chart-tooltip` ; aucun nouveau token.
+- **Convention** : les pages de la section `📊 BAR & GRAPH` sont classées par ordre alphabétique (Area graph, Chart foundations, Donut chart, Line graph, Pie chart) ; `↳ Chart foundations` reprend le préfixe d'espaces des autres pages.
+
+## 2026-12-15 (3) — Line graph
+
+- **Nouveau composant `Line-graph`** (page Figma `↳ Line graph`, entre `↳ Area graph` et `↳ Donut chart`) : 8 variantes (Markers Off|On × State Default|Hover|Loading|Empty). Spec `components/line-graph/`. Réutilise `Chart-frame`, `Chart-axis`, `Chart-legend` (Inline) et `Chart-tooltip` ; aucun nouveau token.
+- Différences avec l'`Area-graph` : pas d'aire, axe Y qui peut ne pas commencer à 0, points facultatifs, jonctions linéaires, projection en pointillé `Data-viz/current-period`.
+
+## 2026-12-15 (3) — Picto « customerExperience »
+
+- **Nouvelle variante `Property 1=customerExperience`** du ComponentSet `picto` (page Figma `↳ Logos`) : bulle de dialogue pleine, inclinée de −8°, en `Icon/primary` sur la tuile `Feedback/Info/background` (`Radius/card`), 80×80. Construite à partir de la variante `AI` (tuile et rayon liés aux mêmes variables). Aucun nouveau token.
+- Usage : domaine « Expérience client » du portfolio (concatenation.fr, `picto-cx.svg`). `STYLE.md` §6 mis à jour.
+
+## 2026-12-15 (2) — Chart-frame : en-tête
+
+- Titre tronqué sur 1 ligne, `Info-tip` placé juste après le titre, bouton « Vue tableau » en `Type=Neutral` (au lieu de `Ghost`). Figma et spec `chart-frame` alignés.
+
+## 2026-12-15 — Donut chart
+
+- **Nouveau composant `Donut-chart`** (page Figma `↳ Donut chart`, après `↳ Area graph`) : 8 variantes (Layout Side|Stacked × State Default|Hover|Loading|Empty). Spec `components/donut-chart/`.
+- **`Chart-legend-item` étendu** : séries 4 à 6, `Key=Line|Dot`, `Show-value`/`Value` (24 variantes). **`Chart-legend` étendu** : `Count` 2 à 6, `Layout=Inline|List` (10 variantes). Les instances existantes (Area graph, Chart-frame) restent valides.
+- Palette : séries 1 à 4 validées en Light et Dark ; séries 5-6 passent avec second encodage obligatoire (valeurs dans la légende, 2 px d'écart). Aucun nouveau token.
+- Le skill dataviz déconseille le donut au profit de la barre segmentée : la spec le limite à un tout unique de 6 parts au plus.
+- Non fait volontairement : resynchro de l'artefact et zip, prévus à la grosse MAJ de fin de session.
+
+## 2026-12-13 — Bars & graphs : socle des graphes et Area graph
+
+- **Nouveaux composants** (sections `📊 BAR & GRAPH`) : `Chart-axis` (2 variantes), `Chart-legend-item` (6) et `Chart-legend` (2), `Chart-tooltip` (3 + `Show-total`), `Chart-frame` (2, `Chart` en instance swap), `Area-graph` (2 Type × 4 State). Specs : `components/chart-*/`, `components/area-graph/`.
+- **Règles communes à tous les graphes** : dans la spec `Chart-frame` (forme, couleur, jamais la couleur seule, marques fines, grille en filets pleins, un seul axe Y, survol, vue tableau obligatoire, accessibilité, responsive).
+- Palette `Data-viz/series/1..3` validée avec `validate_palette.js` en Light et Dark (écarts CVD ≥ 16, contraste ≥ 3:1). **Aucun nouveau token.**
+- Figma : page `↳ Chart foundations` créée ; la page `↳ Aera graph` renommée `↳ Area graph` (faute de frappe).
+- Points à valider : `Chart-frame` reprend la surface de `Card` Outlined (contour `Border/subtle`, décidé par Aurélien) mais n'est pas une `Card` ; axes en `Body/SM` (et non `Body/XS`, réservé aux messages de validation) ; titre en `Heading/SM` comme une `Card`. Le Storybook Openbridge de référence n'a pas pu être lu : conception fondée sur les règles dataviz et les tokens ASMA.
+- Reste à faire : variantes `Series=1` (sans légende) à montrer en exemple, états Dark vérifiés visuellement, futures formes (Line, Bar, Donut).
+
 ## 2026-12-08 — Poids des rôles Display et Heading
 
 - **`foundations.yaml` › `typography.role_weights`** : les rôles `display-lg/md/sm` et `heading-xl/lg/md/sm` sont documentés en **Bold (700)**. Le poids fait partie du Text Style (vérifié dans Figma : les 7 styles Display et Heading sont en Inter Bold) ; ce n'est pas un token Responsive. Règle : ne jamais surcharger le poids sur une instance ; en code, `Font-weight/bold` avec le rôle. La ligne `usage.Heading` le précise.
